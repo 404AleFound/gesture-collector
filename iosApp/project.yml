@@ -4,6 +4,13 @@ options:
   createIntermediateGroups: true
   deploymentTarget:
     iOS: "15.0"
+fileGroups:
+  - ../composeApp/src/commonMain/kotlin
+  - ../composeApp/src/iosMain/kotlin
+  - ../composeApp/build.gradle.kts
+  - ../build.gradle.kts
+  - ../settings.gradle.kts
+  - ../gradle.properties
 settings:
   base:
     SWIFT_VERSION: "5.9"

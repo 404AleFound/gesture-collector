@@ -3,7 +3,9 @@ package dev.gc
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,6 +27,8 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -58,6 +62,13 @@ interface CollectorState {
     val currentPath: List<TouchPoint>
     var currentTag: HandTag?
     var currentDirection: Direction?
+    var sampleStep: Float
+    val lastPredictionLabel: String?
+    val lastPredictionConfidence: Float
+    val availableClassifiers: List<String>
+    var activeClassifierName: String
+    fun clearCurrent()
+    fun clearAll()
     fun setUpdateListener(listener: () -> Unit)
 }
 
@@ -66,6 +77,8 @@ fun App(state: CollectorState) {
     var tick by remember { mutableStateOf(0) }
     var tag by remember { mutableStateOf(state.currentTag) }
     var direction by remember { mutableStateOf(state.currentDirection) }
+    var sampleStep by remember { mutableStateOf(state.sampleStep) }
+    var activeModel by remember { mutableStateOf(state.activeClassifierName) }
     remember(state) {
         state.setUpdateListener { tick++ }
         Unit
@@ -93,28 +106,53 @@ fun App(state: CollectorState) {
                 Modifier
                     .fillMaxSize()
                     .windowInsetsPadding(WindowInsets.safeDrawing)
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
             ) {
-                CommandBar(writtenCount = state.writtenCount, filePath = state.filePath)
-                Spacer(Modifier.height(12.dp))
-                TagBar(
-                    selected = tag,
-                    onSelect = { picked ->
-                        val newTag = if (tag == picked) null else picked
-                        tag = newTag
-                        state.currentTag = newTag
+                CommandBar(
+                    writtenCount = state.writtenCount,
+                    filePath = state.filePath,
+                    predictionLabel = state.lastPredictionLabel,
+                    predictionConfidence = state.lastPredictionConfidence,
+                    modelOptions = state.availableClassifiers,
+                    activeModelName = activeModel,
+                    onModelPick = { picked ->
+                        activeModel = picked
+                        state.activeClassifierName = picked
                     },
+                    onClearCurrent = { state.clearCurrent() },
+                    onClearAll = { state.clearAll() },
                 )
                 Spacer(Modifier.height(8.dp))
-                DirectionBar(
-                    selected = direction,
-                    onSelect = { picked ->
-                        val newDir = if (direction == picked) null else picked
-                        direction = newDir
-                        state.currentDirection = newDir
-                    },
-                )
-                Spacer(Modifier.height(12.dp))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    TagPicker(
+                        selected = tag,
+                        onSelect = { picked ->
+                            tag = picked
+                            state.currentTag = picked
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                    DirectionPicker(
+                        selected = direction,
+                        onSelect = { picked ->
+                            direction = picked
+                            state.currentDirection = picked
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                    SampleStepPicker(
+                        value = sampleStep,
+                        onChange = { v ->
+                            sampleStep = v
+                            state.sampleStep = v
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -190,63 +228,234 @@ fun App(state: CollectorState) {
  * safe-area padding 由外层 Column 统一处理, 所以这里不会顶到灵动岛/状态栏。
  */
 @Composable
-private fun CommandBar(writtenCount: Long, filePath: String) {
-    Row(
+private fun CommandBar(
+    writtenCount: Long,
+    filePath: String,
+    predictionLabel: String?,
+    predictionConfidence: Float,
+    modelOptions: List<String>,
+    activeModelName: String,
+    onModelPick: (String) -> Unit,
+    onClearCurrent: () -> Unit,
+    onClearAll: () -> Unit,
+) {
+    Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(14.dp))
             .background(Color.White)
-            .border(1.dp, Color(0xFFE6E8EE), RoundedCornerShape(16.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .border(1.dp, Color(0xFFE6E8EE), RoundedCornerShape(14.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
-        // 左侧: logo dot + 标题
-        Box(
-            Modifier
-                .size(10.dp)
-                .clip(CircleShape)
-                .background(Color(0xFF3B82F6)),
-        )
-        Spacer(Modifier.width(8.dp))
-        Column(Modifier.weight(1f)) {
+        // 第一行: 蓝点 + 标题 + 文件名 (弹性挤在右侧, 溢出时省略)
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF3B82F6)),
+            )
+            Spacer(Modifier.width(8.dp))
             Text(
                 "Gesture Collector",
                 color = Color(0xFF1F2430),
-                fontSize = 15.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
             )
-            Spacer(Modifier.height(2.dp))
+            Spacer(Modifier.width(8.dp))
             Text(
                 filePath.substringAfterLast('/'),
                 color = Color(0xFF9AA0AA),
                 fontSize = 10.sp,
                 fontFamily = FontFamily.Monospace,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
             )
         }
-        // 右侧: 计数徽章
+        Spacer(Modifier.height(6.dp))
+        // 第二行: 预测徽章 (可选) + 模型下拉 + 已存
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (predictionLabel != null) {
+                Row(
+                    Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFFEDF9EE))
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        handTagLabel(predictionLabel),
+                        color = Color(0xFF2E7D32),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        "${(predictionConfidence * 100).toInt()}%",
+                        color = Color(0xFF2E7D32),
+                        fontSize = 10.sp,
+                        fontFamily = FontFamily.Monospace,
+                    )
+                }
+            }
+            if (predictionLabel != null) Spacer(Modifier.width(6.dp))
+            ModelPicker(
+                options = modelOptions,
+                selected = activeModelName,
+                onSelect = onModelPick,
+            )
+            Spacer(Modifier.width(6.dp))
+            WrittenChip(
+                count = writtenCount,
+                onClearCurrent = onClearCurrent,
+                onClearAll = onClearAll,
+            )
+        }
+    }
+}
+
+/** 长按弹出 [清理当前 / 清理全部] 菜单. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun WrittenChip(count: Long, onClearCurrent: () -> Unit, onClearAll: () -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
         Row(
             Modifier
-                .clip(RoundedCornerShape(10.dp))
+                .clip(RoundedCornerShape(8.dp))
                 .background(Color(0xFFE7F0FE))
-                .padding(horizontal = 10.dp, vertical = 5.dp),
+                .combinedClickable(
+                    onClick = {},
+                    onLongClick = { expanded = true },
+                )
+                .padding(horizontal = 8.dp, vertical = 3.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 "已存",
                 color = Color(0xFF3B82F6),
-                fontSize = 11.sp,
+                fontSize = 10.sp,
             )
             Spacer(Modifier.width(4.dp))
             Text(
-                writtenCount.toString(),
+                count.toString(),
                 color = Color(0xFF3B82F6),
-                fontSize = 14.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 fontFamily = FontFamily.Monospace,
             )
         }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Text("清理当前", color = Color(0xFFB4531F), fontSize = 12.sp)
+                },
+                onClick = { onClearCurrent(); expanded = false },
+            )
+            DropdownMenuItem(
+                text = {
+                    Text("清理全部", color = Color(0xFFC0392B), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                },
+                onClick = { onClearAll(); expanded = false },
+            )
+        }
     }
 }
+
+@Composable
+private fun ModelPicker(options: List<String>, selected: String, onSelect: (String) -> Unit) {
+    PickerChip(
+        value = selected,
+        options = options.map { it to it },
+        selectedKey = selected,
+        onSelect = onSelect,
+        monospace = true,
+    )
+}
+
+/**
+ * 通用下拉 chip: 显示当前值 + ▾, 点击弹菜单.
+ * `options` 是 (标签, 值) 对, `selectedKey` 用来在菜单里高亮当前项.
+ */
+@Composable
+private fun <T> PickerChip(
+    value: String,
+    options: List<Pair<String, T>>,
+    selectedKey: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    monospace: Boolean = false,
+    // fill=true: 内层 Row 撑满 modifier (tag/direction 行需要); 默认 wrap-content (CommandBar 里的模型下拉).
+    fill: Boolean = false,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box(modifier) {
+        val rowModifier = Modifier
+            .then(if (fill) Modifier.fillMaxWidth() else Modifier)
+            .height(30.dp)
+            .clip(RoundedCornerShape(15.dp))
+            .background(Color.White)
+            .border(1.dp, Color(0xFFDDDDDD), RoundedCornerShape(15.dp))
+            .clickable { expanded = true }
+            .padding(horizontal = 10.dp)
+        Row(
+            rowModifier,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                value,
+                color = Color(0xFF222222),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = if (monospace) FontFamily.Monospace else FontFamily.Default,
+                modifier = if (fill) Modifier.weight(1f) else Modifier,
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(
+                "▾",
+                color = Color(0xFF6B7A85),
+                fontSize = 11.sp,
+            )
+        }
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            options.forEach { (label, key) ->
+                val isSelected = key == selectedKey
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            label,
+                            color = if (isSelected) Color(0xFF3B82F6) else Color(0xFF222222),
+                            fontSize = 12.sp,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                            fontFamily = if (monospace) FontFamily.Monospace else FontFamily.Default,
+                        )
+                    },
+                    onClick = {
+                        onSelect(key)
+                        expanded = false
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** 把随机森林原始 label (LEFT_INDEX 等) 转成 UI 显示的中文标签。 */
+private fun handTagLabel(raw: String): String =
+    HandTag.entries.firstOrNull { it.name == raw }?.label ?: raw
+
 
 /**
  * 用 HorizontalPager 做"无限循环左右切页", 每页内部再纵向滚动 + 横向色块条,
@@ -417,58 +626,53 @@ private fun FeedCards(seed: Int, count: Int) {
 }
 
 @Composable
-private fun TagBar(selected: HandTag?, onSelect: (HandTag) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        HandTag.entries.forEach { entry ->
-            TagChip(
-                label = entry.label,
-                selected = selected == entry,
-                onClick = { onSelect(entry) },
-                modifier = Modifier.weight(1f),
-            )
-        }
-    }
+private fun TagPicker(selected: HandTag?, onSelect: (HandTag?) -> Unit, modifier: Modifier = Modifier) {
+    val options = listOf<Pair<String, HandTag?>>("未选择" to null) +
+        HandTag.entries.map { it.label to it }
+    PickerChip(
+        value = selected?.label ?: "选手指",
+        options = options,
+        selectedKey = selected,
+        onSelect = onSelect,
+        modifier = modifier,
+        fill = true,
+    )
+}
+
+// 覆盖旧 Slider 的 [0.2%, 6%] 区间, 档位视觉区分足够大.
+private val SAMPLE_STEP_PRESETS: List<Float> =
+    listOf(0.002f, 0.005f, 0.01f, 0.015f, 0.02f, 0.03f, 0.04f, 0.06f)
+
+private fun formatStepPct(value: Float): String {
+    val p = (value * 1000f).toInt() / 10f
+    return if (p == p.toInt().toFloat()) "${p.toInt()}%" else "$p%"
 }
 
 @Composable
-private fun DirectionBar(selected: Direction?, onSelect: (Direction) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Direction.entries.forEach { entry ->
-            TagChip(
-                label = entry.label,
-                selected = selected == entry,
-                onClick = { onSelect(entry) },
-                modifier = Modifier.weight(1f),
-            )
-        }
-    }
+private fun SampleStepPicker(value: Float, onChange: (Float) -> Unit, modifier: Modifier = Modifier) {
+    // 把当前 value 吸附到最近的档位, 避免下拉里没有高亮项.
+    val nearest = SAMPLE_STEP_PRESETS.minByOrNull { kotlin.math.abs(it - value) } ?: value
+    PickerChip(
+        value = "间距 ${formatStepPct(nearest)}",
+        options = SAMPLE_STEP_PRESETS.map { formatStepPct(it) to it },
+        selectedKey = nearest,
+        onSelect = onChange,
+        monospace = true,
+        modifier = modifier,
+        fill = true,
+    )
 }
 
 @Composable
-private fun TagChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val bg = if (selected) Color(0xFF3B82F6) else Color.White
-    val fg = if (selected) Color.White else Color(0xFF222222)
-    val border = if (selected) Color(0xFF3B82F6) else Color(0xFFDDDDDD)
-    Box(
-        modifier
-            .height(40.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(bg)
-            .border(1.dp, border, RoundedCornerShape(20.dp))
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            label,
-            color = fg,
-            fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-        )
-    }
+private fun DirectionPicker(selected: Direction?, onSelect: (Direction?) -> Unit, modifier: Modifier = Modifier) {
+    val options = listOf<Pair<String, Direction?>>("未选择" to null) +
+        Direction.entries.map { it.label to it }
+    PickerChip(
+        value = selected?.label ?: "选方向",
+        options = options,
+        selectedKey = selected,
+        onSelect = onSelect,
+        modifier = modifier,
+        fill = true,
+    )
 }

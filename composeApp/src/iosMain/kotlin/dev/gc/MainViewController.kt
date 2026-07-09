@@ -20,6 +20,17 @@ fun MainViewController(): UIViewController {
             override var currentDirection: Direction?
                 get() = GestureCollector.currentDirection
                 set(value) { GestureCollector.currentDirection = value }
+            override var sampleStep: Float
+                get() = GestureCollector.sampleStep
+                set(value) { GestureCollector.sampleStep = value }
+            override val lastPredictionLabel: String? get() = GestureCollector.lastPredictionLabel
+            override val lastPredictionConfidence: Float get() = GestureCollector.lastPredictionConfidence
+            override val availableClassifiers: List<String> = Classifiers.all.map { it.name }
+            override var activeClassifierName: String
+                get() = GestureCollector.activeClassifier.name
+                set(value) { GestureCollector.activeClassifier = Classifiers.byName(value) }
+            override fun clearCurrent() { GestureCollector.clearCurrent() }
+            override fun clearAll() { GestureCollector.clearAll() }
             override fun setUpdateListener(listener: () -> Unit) {
                 GestureCollector.onUpdate = listener
             }

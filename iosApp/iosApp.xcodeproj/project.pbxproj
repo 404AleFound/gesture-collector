@@ -11,12 +11,36 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		04B7B5F83A30FBF1CB58296E /* ScrollWriter.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ScrollWriter.kt; sourceTree = "<group>"; };
+		22F7D745CB7C0F85729DA251 /* build.gradle.kts */ = {isa = PBXFileReference; lastKnownFileType = text; path = build.gradle.kts; sourceTree = "<group>"; };
+		4494B2D068D64543CAC07644 /* App.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = App.kt; sourceTree = "<group>"; };
+		4683EB447EE4D69B1E83F517 /* SendEventSwizzle.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SendEventSwizzle.kt; sourceTree = "<group>"; };
 		668CECA83ACC03A83C85A623 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
+		71D85C4AB08B61186EACB7F3 /* GestureCollector.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = GestureCollector.kt; sourceTree = "<group>"; };
+		71E4C894116D324860A92E15 /* SingleFingerDetector.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SingleFingerDetector.kt; sourceTree = "<group>"; };
+		7D9FC88E34092EE7FCA61568 /* gradle.properties */ = {isa = PBXFileReference; lastKnownFileType = text; path = gradle.properties; sourceTree = "<group>"; };
 		86038AE1032E284E79B32AD6 /* iosApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACAE7BE9572FF8B79CA7F8D7 /* settings.gradle.kts */ = {isa = PBXFileReference; lastKnownFileType = text; path = settings.gradle.kts; sourceTree = "<group>"; };
+		BACB38E0B6F55A4F3429ED91 /* MainViewController.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = MainViewController.kt; sourceTree = "<group>"; };
+		BD7DC8BC3D1E7C9660500183 /* build.gradle.kts */ = {isa = PBXFileReference; lastKnownFileType = text; path = build.gradle.kts; sourceTree = "<group>"; };
 		C117AD187833E2513BD2F553 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E8BC5BA6903F8FBCC15DB6C0 /* GestureModel.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = GestureModel.kt; sourceTree = "<group>"; };
+		F556AA5C427A7762597E16DC /* SessionBuffer.kt */ = {isa = PBXFileReference; lastKnownFileType = text; path = SessionBuffer.kt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0E25F450EDB51BAF62056A1C /* gc */ = {
+			isa = PBXGroup;
+			children = (
+				71D85C4AB08B61186EACB7F3 /* GestureCollector.kt */,
+				BACB38E0B6F55A4F3429ED91 /* MainViewController.kt */,
+				04B7B5F83A30FBF1CB58296E /* ScrollWriter.kt */,
+				4683EB447EE4D69B1E83F517 /* SendEventSwizzle.kt */,
+				71E4C894116D324860A92E15 /* SingleFingerDetector.kt */,
+			);
+			path = gc;
+			sourceTree = "<group>";
+		};
 		1DB4B685CAEE8BEFEBBAEF94 /* iosApp */ = {
 			isa = PBXGroup;
 			children = (
@@ -26,12 +50,29 @@
 			path = iosApp;
 			sourceTree = "<group>";
 		};
+		223D710896384F2D216E91E4 /* commonMain */ = {
+			isa = PBXGroup;
+			children = (
+				EFBCC88B343B88810FF7624A /* kotlin */,
+			);
+			path = commonMain;
+			sourceTree = "<group>";
+		};
 		38B69C3F79CD97858CF7B609 = {
 			isa = PBXGroup;
 			children = (
+				B2F9F68DA4E6F85277E15EC1 /* gesture-collector */,
 				1DB4B685CAEE8BEFEBBAEF94 /* iosApp */,
 				94C98B8B3A2BFC1966447269 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		4B0A880D0994C3EE2A084E62 /* iosMain */ = {
+			isa = PBXGroup;
+			children = (
+				FF7D29943E6737C20A6D8738 /* kotlin */,
+			);
+			path = iosMain;
 			sourceTree = "<group>";
 		};
 		94C98B8B3A2BFC1966447269 /* Products */ = {
@@ -40,6 +81,78 @@
 				86038AE1032E284E79B32AD6 /* iosApp.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A8F35BE14F28750C4858C279 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				223D710896384F2D216E91E4 /* commonMain */,
+				4B0A880D0994C3EE2A084E62 /* iosMain */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		B2F9F68DA4E6F85277E15EC1 /* gesture-collector */ = {
+			isa = PBXGroup;
+			children = (
+				22F7D745CB7C0F85729DA251 /* build.gradle.kts */,
+				7D9FC88E34092EE7FCA61568 /* gradle.properties */,
+				ACAE7BE9572FF8B79CA7F8D7 /* settings.gradle.kts */,
+				CFE24E32417C352F7CFA166E /* composeApp */,
+			);
+			name = "gesture-collector";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		BF33F9C5A28623F80AF4B575 /* gc */ = {
+			isa = PBXGroup;
+			children = (
+				4494B2D068D64543CAC07644 /* App.kt */,
+				E8BC5BA6903F8FBCC15DB6C0 /* GestureModel.kt */,
+				F556AA5C427A7762597E16DC /* SessionBuffer.kt */,
+			);
+			path = gc;
+			sourceTree = "<group>";
+		};
+		CD89F5E3B1DC4460BD8C2CCD /* dev */ = {
+			isa = PBXGroup;
+			children = (
+				0E25F450EDB51BAF62056A1C /* gc */,
+			);
+			path = dev;
+			sourceTree = "<group>";
+		};
+		CFE24E32417C352F7CFA166E /* composeApp */ = {
+			isa = PBXGroup;
+			children = (
+				BD7DC8BC3D1E7C9660500183 /* build.gradle.kts */,
+				A8F35BE14F28750C4858C279 /* src */,
+			);
+			path = composeApp;
+			sourceTree = "<group>";
+		};
+		EFBCC88B343B88810FF7624A /* kotlin */ = {
+			isa = PBXGroup;
+			children = (
+				F841B510FB50195005B32186 /* dev */,
+			);
+			path = kotlin;
+			sourceTree = "<group>";
+		};
+		F841B510FB50195005B32186 /* dev */ = {
+			isa = PBXGroup;
+			children = (
+				BF33F9C5A28623F80AF4B575 /* gc */,
+			);
+			path = dev;
+			sourceTree = "<group>";
+		};
+		FF7D29943E6737C20A6D8738 /* kotlin */ = {
+			isa = PBXGroup;
+			children = (
+				CD89F5E3B1DC4460BD8C2CCD /* dev */,
+			);
+			path = kotlin;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

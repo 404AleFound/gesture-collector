@@ -15,11 +15,31 @@ object GestureCollector {
     private val _currentPath = ArrayDeque<TouchPoint>()
     val currentPath: List<TouchPoint> get() = _currentPath.toList()
 
+    /** 清空当前 jsonl 文件, 计数归零. */
+    fun clearCurrent() = writer.clearCurrent()
+
+    /** 删除 Documents 里所有 gestures-*.jsonl, 计数归零, 当前文件重建为空. */
+    fun clearAll() = writer.clearAll()
+
     // 用户当前选择的手指 tag, null 表示未选择。UI 侧读写。
     var currentTag: HandTag? = null
 
     // 用户当前选择的方向, null 表示未选择。UI 侧读写。
     var currentDirection: Direction? = null
+
+    // 采样步长(归一化坐标), 值越小采样越密。UI 侧读写。
+    var sampleStep: Float
+        get() = detector.scrollPushDistanceNorm
+        set(value) { detector.scrollPushDistanceNorm = value }
+
+    // 最近一次 SCROLL 会话结束后的推理结果, null 表示还没有过。UI 只读。
+    var lastPredictionLabel: String? = null
+        private set
+    var lastPredictionConfidence: Float = 0f
+        private set
+
+    // 当前用于推理的分类器。UI 侧读写; 默认走 Classifiers.default (MLP)。
+    var activeClassifier: GestureClassifier = Classifiers.default
 
     // DOWN 时锁定的 tag / direction, 保证一次 SCROLL 会话中即使用户切了选择, 记录用的仍是会话开始那一刻的值。
     private var sessionTag: HandTag? = null
@@ -29,7 +49,13 @@ object GestureCollector {
 
     private val buffer =
         SessionBuffer { record ->
-            // 没选够标签就丢弃, 不落盘 (也不会让 writtenCount 前进)。
+            if (record.type == ScreenActionType.SCROLL && record.path.size >= 2) {
+                val features = FeatureExtractor.extract(record.path)
+                val (label, probs) = activeClassifier.predictWithProbs(features)
+                lastPredictionLabel = label
+                lastPredictionConfidence = (probs.maxOrNull() ?: 0.0).toFloat()
+                onUpdate()
+            }
             val tag = sessionTag ?: return@SessionBuffer
             val direction = sessionDirection ?: return@SessionBuffer
             writer.append(record, tag, direction)

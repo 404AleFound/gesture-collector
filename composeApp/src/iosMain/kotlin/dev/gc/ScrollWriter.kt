@@ -19,6 +19,7 @@ import platform.Foundation.dataUsingEncoding
 import platform.Foundation.closeFile
 import platform.Foundation.fileHandleForWritingAtPath
 import platform.Foundation.seekToEndOfFile
+import platform.Foundation.truncateFileAtOffset
 import platform.Foundation.writeData
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_queue_create
@@ -59,6 +60,35 @@ class ScrollWriter {
             fh.writeData(data)
             fh.closeFile()
             count += 1
+            onWrittenCountChanged(count)
+        }
+    }
+
+    /** 清空当前 jsonl (保留文件本体), 计数归零. */
+    fun clearCurrent() {
+        dispatch_async(queue) {
+            val fh = NSFileHandle.fileHandleForWritingAtPath(filePath) ?: return@dispatch_async
+            fh.truncateFileAtOffset(0uL)
+            fh.closeFile()
+            count = 0
+            onWrittenCountChanged(count)
+        }
+    }
+
+    /** 删除 Documents/ 里所有 gestures-*.jsonl (包括当前的), 然后重建一个空的当前文件. */
+    fun clearAll() {
+        dispatch_async(queue) {
+            val fm = NSFileManager.defaultManager
+            val docs = filePath.substringBeforeLast('/')
+            @Suppress("UNCHECKED_CAST")
+            val entries = fm.contentsOfDirectoryAtPath(docs, null) as? List<String> ?: emptyList()
+            for (name in entries) {
+                if (name.startsWith("gestures-") && name.endsWith(".jsonl")) {
+                    fm.removeItemAtPath("$docs/$name", null)
+                }
+            }
+            fm.createFileAtPath(filePath, null as NSData?, null)
+            count = 0
             onWrittenCountChanged(count)
         }
     }

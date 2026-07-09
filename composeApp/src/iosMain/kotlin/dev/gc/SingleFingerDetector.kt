@@ -18,6 +18,9 @@ import kotlin.math.hypot
 class SingleFingerDetector(
     private val onSignal: (signal: GestureSignal, ts: Long, nx: Float, ny: Float) -> Unit,
 ) {
+    // 采样步长(归一化坐标, 一次 SCROLL 至少要移动这么远才 emit 下一点)。UI 侧可改。
+    var scrollPushDistanceNorm: Float = DEFAULT_SCROLL_PUSH_DISTANCE_NORM
+
     private var primaryPointerId: Long = 0L
     private var lastSeenPrimaryTs: Long = 0L
 
@@ -97,7 +100,8 @@ class SingleFingerDetector(
         val (nx, ny) = normalize(s)
         val ddx = nx - lastScrollPushNx
         val ddy = ny - lastScrollPushNy
-        if (ddx * ddx + ddy * ddy >= SCROLL_PUSH_DISTANCE_NORM_SQUARED) {
+        val threshold = scrollPushDistanceNorm * scrollPushDistanceNorm
+        if (ddx * ddx + ddy * ddy >= threshold) {
             moved = true
             pendingLongClickToken++
             emit(GestureSignal.SCROLL, s)
@@ -162,7 +166,7 @@ class SingleFingerDetector(
         const val LONG_PRESS_TIMEOUT_MS: Long = 500
         const val DOUBLE_TAP_TIMEOUT_MS: Long = 300
         const val DOUBLE_TAP_MIN_TIME_MS: Long = 40
-        const val SCROLL_PUSH_DISTANCE_NORM_SQUARED: Float = 0.020f * 0.020f
+        const val DEFAULT_SCROLL_PUSH_DISTANCE_NORM: Float = 0.020f
         const val TAP_SLOP_PT: Float = 12f
         const val DOUBLE_TAP_SLOP_PT: Float = 20f
         const val PRIMARY_LOST_TIMEOUT_MS: Long = 5000L
