@@ -2,288 +2,492 @@ package dev.gc
 
 /** Auto-generated from a scikit-learn DecisionTree pipeline.
  *  source: DecisionTree.joblib
- *  11 features / 2 classes
- *  Do not edit by hand -- regenerate via the auto-algorithm-move skill.
+ *  16 features / 2 classes
+ *  Do not edit by hand -- regenerate via the auto-algorithm skill.
  */
 object GestureDecisionTree {
 
-    val featureNames: List<String> = listOf("length", "disp_total_dx", "disp_total_dy", "disp_max_dx", "disp_max_dy", "convex_orientation", "straightness", "direction_change", "position_begin_x", "position_begin_y", "velocity_peak_position")
+    val featureNames: List<String> = listOf("length", "disp_total_dx", "disp_total_dy", "disp_max_dx", "disp_max_dy", "velocity_max", "velocity_mean", "velocity_std", "curvature_rmse", "curvature_max", "curvature_mean", "convex_orientation", "position_begin_x", "position_begin_y", "position_end_x", "position_end_y")
     val labels: List<String> = listOf("LEFT_HAND", "RIGHT_HAND")
-    private const val N_FEATURES = 11
+    private const val N_FEATURES = 16
     private const val N_CLASSES = 2
 
-    private val scalerMean: DoubleArray = doubleArrayOf(0.3122257088811652, -0.00578265724321556, 0.003519979687660013, 0.21670067017409095, 0.1346974201382487, 0.3061955965181772, 0.9608887546447076, 0.22943352542014261, 0.5374034225463385, 0.6622901535893492, 0.3165144787177551)
-    private val scalerScale: DoubleArray = doubleArrayOf(0.08660313130004754, 0.25973284143799696, 0.17479805915700808, 0.14734977073298566, 0.11198985380037868, 0.9516996500486619, 0.050421865873777415, 0.4886382817744083, 0.23786703386377622, 0.12190158082421021, 0.272108302083695)
+    private val scalerMean: DoubleArray = doubleArrayOf(0.29073540219314975, -0.00036279749378042745, 0.0009280995267712333, 0.21560194815846423, 0.10714750799891855, 0.02514823749247875, 0.0021134789913462328, 0.007462592655860282, 0.0007739173213690474, 5.820939167847954, 3.0388632126026205, 0.3812871822606814, 0.523380913938886, 0.6250698546971339, 0.5230181164451069, 0.6259979542239039)
+    private val scalerScale: DoubleArray = doubleArrayOf(0.08421800538313225, 0.25433213266720084, 0.14860086894207464, 0.13787750507587554, 0.10346099761894335, 0.025514627756739235, 0.0008407060552240639, 0.008192220764135012, 0.0008925778061101814, 5.069444136244596, 2.6195381505445683, 0.9235786842471967, 0.24381428506599256, 0.1255082033523926, 0.21719688664559636, 0.09865822205969842)
 
     private fun score(x: DoubleArray): DoubleArray {
-    if (x[8] <= -0.7289373576641083) {
-                if (x[6] <= 0.7204439342021942) {
-                    if (x[5] <= -0.32173553109169006) {
-                        return doubleArrayOf(0.2857142857142857, 0.7142857142857143)
-                    } else {
-                        if (x[4] <= -1.0324861407279968) {
-                            if (x[8] <= -1.1943087577819824) {
-                                return doubleArrayOf(1.0, 0.0)
-                            } else {
-                                return doubleArrayOf(0.1111111111111111, 0.8888888888888888)
-                            }
+    if (x[14] <= -0.3216768801212311) {
+                if (x[15] <= -1.3950212001800537) {
+                    if (x[4] <= -0.7683749794960022) {
+                        if (x[5] <= -0.7474464178085327) {
+                            return doubleArrayOf(0.4444444444444444, 0.5555555555555556)
                         } else {
-                            if (x[0] <= 2.5498950481414795) {
-                                if (x[9] <= 1.5298359394073486) {
-                                    if (x[4] <= -0.9745922684669495) {
-                                        if (x[0] <= 0.0033888183534145355) {
-                                            return doubleArrayOf(1.0, 0.0)
-                                        } else {
-                                            return doubleArrayOf(0.8, 0.2)
-                                        }
-                                    } else {
-                                        if (x[9] <= 1.4015607833862305) {
-                                            return doubleArrayOf(1.0, 0.0)
-                                        } else {
-                                            if (x[3] <= -1.2314926385879517) {
-                                                return doubleArrayOf(1.0, 0.0)
-                                            } else {
-                                                return doubleArrayOf(0.8, 0.2)
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    return doubleArrayOf(0.8, 0.2)
-                                }
+                            if (x[12] <= 0.15066863596439362) {
+                                return doubleArrayOf(0.0, 1.0)
                             } else {
-                                return doubleArrayOf(0.625, 0.375)
-                            }
-                        }
-                    }
-                } else {
-                    if (x[8] <= -1.2309110164642334) {
-                        return doubleArrayOf(1.0, 0.0)
-                    } else {
-                        if (x[2] <= 0.04859164543449879) {
-                            return doubleArrayOf(0.0, 1.0)
-                        } else {
-                            return doubleArrayOf(0.5, 0.5)
-                        }
-                    }
-                }
-            } else {
-                if (x[8] <= 0.8100996613502502) {
-                    if (x[1] <= 0.11484536528587341) {
-                        if (x[5] <= -0.32173553109169006) {
-                            if (x[4] <= 0.6992410719394684) {
-                                if (x[0] <= -1.6014187335968018) {
-                                    return doubleArrayOf(0.8, 0.2)
+                                if (x[15] <= -1.7719319462776184) {
+                                    return doubleArrayOf(0.4, 0.6)
                                 } else {
-                                    return doubleArrayOf(1.0, 0.0)
-                                }
-                            } else {
-                                if (x[1] <= 0.0605735182762146) {
-                                    if (x[10] <= 1.9666208624839783) {
-                                        if (x[0] <= -0.4059789329767227) {
-                                            if (x[8] <= 0.5277396142482758) {
-                                                return doubleArrayOf(0.0, 1.0)
-                                            } else {
-                                                return doubleArrayOf(0.5, 0.5)
-                                            }
-                                        } else {
-                                            return doubleArrayOf(0.0, 1.0)
-                                        }
-                                    } else {
-                                        return doubleArrayOf(0.42857142857142855, 0.5714285714285714)
-                                    }
-                                } else {
-                                    if (x[2] <= -1.4623596668243408) {
-                                        return doubleArrayOf(0.14285714285714285, 0.8571428571428571)
-                                    } else {
-                                        return doubleArrayOf(1.0, 0.0)
-                                    }
-                                }
-                            }
-                        } else {
-                            return doubleArrayOf(1.0, 0.0)
-                        }
-                    } else {
-                        if (x[7] <= -0.3423603028059006) {
-                            if (x[9] <= 1.6252595782279968) {
-                                if (x[2] <= 0.08786525204777718) {
-                                    if (x[4] <= 1.4467619061470032) {
-                                        if (x[8] <= 0.6724058389663696) {
-                                            if (x[2] <= 0.031136789359152317) {
-                                                return doubleArrayOf(0.0, 1.0)
-                                            } else {
-                                                if (x[1] <= 1.3790603876113892) {
-                                                    return doubleArrayOf(0.0, 1.0)
-                                                } else {
-                                                    return doubleArrayOf(0.2, 0.8)
-                                                }
-                                            }
-                                        } else {
-                                            if (x[0] <= -0.5159978717565536) {
-                                                return doubleArrayOf(0.0, 1.0)
-                                            } else {
-                                                return doubleArrayOf(0.2, 0.8)
-                                            }
-                                        }
-                                    } else {
-                                        if (x[3] <= -0.9444987177848816) {
-                                            return doubleArrayOf(0.5, 0.5)
-                                        } else {
-                                            if (x[2] <= -1.7427310347557068) {
-                                                return doubleArrayOf(0.0, 1.0)
-                                            } else {
-                                                return doubleArrayOf(0.2, 0.8)
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    if (x[1] <= 1.425351083278656) {
-                                        return doubleArrayOf(0.0, 1.0)
-                                    } else {
-                                        return doubleArrayOf(0.8, 0.2)
-                                    }
-                                }
-                            } else {
-                                return doubleArrayOf(0.42857142857142855, 0.5714285714285714)
-                            }
-                        } else {
-                            if (x[3] <= 1.0841578841209412) {
-                                if (x[9] <= 1.4750841856002808) {
-                                    if (x[9] <= -0.3317153751850128) {
-                                        if (x[0] <= 0.48482729494571686) {
-                                            return doubleArrayOf(1.0, 0.0)
-                                        } else {
-                                            return doubleArrayOf(0.4, 0.6)
-                                        }
-                                    } else {
-                                        if (x[8] <= -0.03523763734847307) {
-                                            if (x[0] <= -0.008809892111457884) {
-                                                if (x[9] <= 0.6162676215171814) {
-                                                    return doubleArrayOf(0.8, 0.2)
-                                                } else {
-                                                    return doubleArrayOf(0.16666666666666666, 0.8333333333333334)
-                                                }
-                                            } else {
-                                                if (x[0] <= 0.6171205639839172) {
-                                                    if (x[3] <= 0.7127529978752136) {
-                                                        return doubleArrayOf(0.2, 0.8)
-                                                    } else {
-                                                        return doubleArrayOf(0.0, 1.0)
-                                                    }
-                                                } else {
-                                                    return doubleArrayOf(0.42857142857142855, 0.5714285714285714)
-                                                }
-                                            }
-                                        } else {
-                                            if (x[1] <= 0.21061913669109344) {
-                                                return doubleArrayOf(0.2, 0.8)
-                                            } else {
-                                                return doubleArrayOf(0.0, 1.0)
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    if (x[2] <= -1.6598194241523743) {
-                                        return doubleArrayOf(0.2857142857142857, 0.7142857142857143)
-                                    } else {
-                                        return doubleArrayOf(1.0, 0.0)
-                                    }
-                                }
-                            } else {
-                                if (x[8] <= -0.3245697170495987) {
-                                    return doubleArrayOf(1.0, 0.0)
-                                } else {
-                                    return doubleArrayOf(0.8, 0.2)
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (x[10] <= 1.9228708148002625) {
-                        if (x[9] <= -0.15807468444108963) {
-                            if (x[10] <= 1.2311298847198486) {
-                                if (x[8] <= 0.878075510263443) {
-                                    return doubleArrayOf(0.5, 0.5)
-                                } else {
-                                    if (x[8] <= 0.8955050408840179) {
-                                        return doubleArrayOf(0.2, 0.8)
-                                    } else {
-                                        if (x[10] <= 0.1415889859199524) {
-                                            return doubleArrayOf(0.0, 1.0)
-                                        } else {
-                                            if (x[10] <= 0.232603020966053) {
-                                                return doubleArrayOf(0.14285714285714285, 0.8571428571428571)
-                                            } else {
-                                                return doubleArrayOf(0.0, 1.0)
-                                            }
-                                        }
-                                    }
-                                }
-                            } else {
-                                if (x[9] <= -1.304727554321289) {
-                                    if (x[10] <= 1.8102219700813293) {
-                                        if (x[8] <= 0.9634808003902435) {
-                                            return doubleArrayOf(0.2, 0.8)
-                                        } else {
-                                            return doubleArrayOf(1.0, 0.0)
-                                        }
-                                    } else {
-                                        return doubleArrayOf(0.0, 1.0)
-                                    }
-                                } else {
-                                    if (x[8] <= 1.2946438789367676) {
-                                        return doubleArrayOf(0.0, 1.0)
-                                    } else {
-                                        return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
-                                    }
-                                }
-                            }
-                        } else {
-                            if (x[4] <= -0.8128276169300079) {
-                                if (x[7] <= -0.41928061842918396) {
-                                    if (x[8] <= 1.3016159534454346) {
-                                        return doubleArrayOf(0.0, 1.0)
-                                    } else {
-                                        if (x[8] <= 1.3748202919960022) {
-                                            return doubleArrayOf(0.5714285714285714, 0.42857142857142855)
-                                        } else {
-                                            return doubleArrayOf(0.0, 1.0)
-                                        }
-                                    }
-                                } else {
-                                    if (x[8] <= 1.1830942034721375) {
-                                        if (x[9] <= 0.17982031404972076) {
-                                            return doubleArrayOf(0.0, 1.0)
-                                        } else {
-                                            return doubleArrayOf(1.0, 0.0)
-                                        }
-                                    } else {
-                                        if (x[9] <= -0.021978620439767838) {
-                                            return doubleArrayOf(0.8, 0.2)
-                                        } else {
-                                            return doubleArrayOf(1.0, 0.0)
-                                        }
-                                    }
-                                }
-                            } else {
-                                if (x[3] <= 1.5821773409843445) {
                                     return doubleArrayOf(0.0, 1.0)
+                                }
+                            }
+                        }
+                    } else {
+                        return doubleArrayOf(1.0, 0.0)
+                    }
+                } else {
+                    if (x[12] <= 0.9736858606338501) {
+                        if (x[11] <= -0.4128367304801941) {
+                            if (x[3] <= -0.4270860031247139) {
+                                return doubleArrayOf(0.0, 1.0)
+                            } else {
+                                return doubleArrayOf(1.0, 0.0)
+                            }
+                        } else {
+                            if (x[15] <= -1.1282840967178345) {
+                                if (x[4] <= -0.7960222363471985) {
+                                    return doubleArrayOf(0.0, 1.0)
+                                } else {
+                                    return doubleArrayOf(1.0, 0.0)
+                                }
+                            } else {
+                                if (x[12] <= 0.7254203259944916) {
+                                    if (x[15] <= -0.8170910775661469) {
+                                        if (x[7] <= 0.9968287348747253) {
+                                            if (x[13] <= -0.6333767473697662) {
+                                                return doubleArrayOf(0.8, 0.2)
+                                            } else {
+                                                return doubleArrayOf(1.0, 0.0)
+                                            }
+                                        } else {
+                                            return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
+                                        }
+                                    } else {
+                                        return doubleArrayOf(1.0, 0.0)
+                                    }
+                                } else {
+                                    if (x[7] <= -0.5031198710203171) {
+                                        return doubleArrayOf(0.42857142857142855, 0.5714285714285714)
+                                    } else {
+                                        if (x[8] <= -0.3997948318719864) {
+                                            return doubleArrayOf(0.8, 0.2)
+                                        } else {
+                                            return doubleArrayOf(1.0, 0.0)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (x[13] <= -0.6424928903579712) {
+                            return doubleArrayOf(1.0, 0.0)
+                        } else {
+                            if (x[1] <= -1.9514655470848083) {
+                                return doubleArrayOf(0.8, 0.2)
+                            } else {
+                                if (x[9] <= -0.411749467253685) {
+                                    if (x[14] <= -0.34840063750743866) {
+                                        if (x[6] <= 1.534301221370697) {
+                                            return doubleArrayOf(0.0, 1.0)
+                                        } else {
+                                            return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
+                                        }
+                                    } else {
+                                        return doubleArrayOf(0.4, 0.6)
+                                    }
                                 } else {
                                     return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
                                 }
                             }
                         }
-                    } else {
-                        if (x[9] <= -1.4376956224441528) {
-                            return doubleArrayOf(1.0, 0.0)
+                    }
+                }
+            } else {
+                if (x[12] <= -0.41047942638397217) {
+                    if (x[2] <= 0.10924822092056274) {
+                        if (x[10] <= -0.6061789095401764) {
+                            if (x[13] <= -1.1788326501846313) {
+                                if (x[14] <= 0.4456759989261627) {
+                                    if (x[12] <= -0.9886321425437927) {
+                                        return doubleArrayOf(0.0, 1.0)
+                                    } else {
+                                        return doubleArrayOf(0.2, 0.8)
+                                    }
+                                } else {
+                                    return doubleArrayOf(0.8, 0.2)
+                                }
+                            } else {
+                                if (x[13] <= 0.0807294687256217) {
+                                    if (x[12] <= -1.6433048248291016) {
+                                        return doubleArrayOf(0.0, 1.0)
+                                    } else {
+                                        if (x[14] <= -0.19378473609685898) {
+                                            return doubleArrayOf(0.6, 0.4)
+                                        } else {
+                                            if (x[12] <= -0.7063575983047485) {
+                                                return doubleArrayOf(1.0, 0.0)
+                                            } else {
+                                                if (x[13] <= -0.8734378218650818) {
+                                                    return doubleArrayOf(1.0, 0.0)
+                                                } else {
+                                                    return doubleArrayOf(0.6, 0.4)
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (x[12] <= -1.1110643148422241) {
+                                        return doubleArrayOf(0.8, 0.2)
+                                    } else {
+                                        if (x[2] <= 0.07074996083974838) {
+                                            if (x[12] <= -0.48019784688949585) {
+                                                if (x[5] <= 2.4286469221115112) {
+                                                    return doubleArrayOf(0.0, 1.0)
+                                                } else {
+                                                    return doubleArrayOf(0.2, 0.8)
+                                                }
+                                            } else {
+                                                return doubleArrayOf(0.2857142857142857, 0.7142857142857143)
+                                            }
+                                        } else {
+                                            return doubleArrayOf(0.42857142857142855, 0.5714285714285714)
+                                        }
+                                    }
+                                }
+                            }
                         } else {
-                            if (x[4] <= -0.9797002971172333) {
+                            if (x[13] <= -0.011952206492424011) {
+                                if (x[14] <= -0.2033289596438408) {
+                                    return doubleArrayOf(0.4, 0.6)
+                                } else {
+                                    return doubleArrayOf(1.0, 0.0)
+                                }
+                            } else {
+                                if (x[14] <= 0.10208509163931012) {
+                                    return doubleArrayOf(1.0, 0.0)
+                                } else {
+                                    if (x[8] <= -0.48147930204868317) {
+                                        return doubleArrayOf(0.2, 0.8)
+                                    } else {
+                                        return doubleArrayOf(0.0, 1.0)
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (x[15] <= -1.420148491859436) {
+                            if (x[6] <= 1.5277052521705627) {
+                                return doubleArrayOf(0.0, 1.0)
+                            } else {
+                                return doubleArrayOf(0.2, 0.8)
+                            }
+                        } else {
+                            if (x[12] <= -0.7828777432441711) {
                                 return doubleArrayOf(1.0, 0.0)
                             } else {
-                                if (x[7] <= -0.34820735454559326) {
-                                    return doubleArrayOf(0.5, 0.5)
+                                if (x[0] <= 0.8491424024105072) {
+                                    return doubleArrayOf(0.42857142857142855, 0.5714285714285714)
+                                } else {
+                                    return doubleArrayOf(1.0, 0.0)
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (x[6] <= 1.0726317763328552) {
+                        if (x[13] <= 1.7702757120132446) {
+                            if (x[6] <= -1.5609650015830994) {
+                                if (x[12] <= 1.1743386387825012) {
+                                    if (x[3] <= -1.1998775005340576) {
+                                        return doubleArrayOf(1.0, 0.0)
+                                    } else {
+                                        return doubleArrayOf(0.6, 0.4)
+                                    }
                                 } else {
                                     return doubleArrayOf(0.0, 1.0)
                                 }
+                            } else {
+                                if (x[1] <= 1.5011433959007263) {
+                                    if (x[14] <= -0.09643414616584778) {
+                                        if (x[9] <= -0.17859086394309998) {
+                                            if (x[5] <= -0.8028280735015869) {
+                                                if (x[12] <= 1.2899692058563232) {
+                                                    return doubleArrayOf(0.16666666666666666, 0.8333333333333334)
+                                                } else {
+                                                    return doubleArrayOf(0.8571428571428571, 0.14285714285714285)
+                                                }
+                                            } else {
+                                                if (x[6] <= 0.771282821893692) {
+                                                    if (x[4] <= -0.7259823977947235) {
+                                                        if (x[4] <= -0.8328854739665985) {
+                                                            return doubleArrayOf(0.0, 1.0)
+                                                        } else {
+                                                            return doubleArrayOf(0.4, 0.6)
+                                                        }
+                                                    } else {
+                                                        return doubleArrayOf(0.0, 1.0)
+                                                    }
+                                                } else {
+                                                    return doubleArrayOf(0.6, 0.4)
+                                                }
+                                            }
+                                        } else {
+                                            if (x[15] <= -0.5174954235553741) {
+                                                return doubleArrayOf(1.0, 0.0)
+                                            } else {
+                                                return doubleArrayOf(0.6, 0.4)
+                                            }
+                                        }
+                                    } else {
+                                        if (x[5] <= -0.7690303921699524) {
+                                            if (x[1] <= -0.5886796116828918) {
+                                                if (x[14] <= 0.4132256805896759) {
+                                                    if (x[13] <= 0.07921060174703598) {
+                                                        if (x[14] <= 0.2815159261226654) {
+                                                            return doubleArrayOf(0.0, 1.0)
+                                                        } else {
+                                                            return doubleArrayOf(0.16666666666666666, 0.8333333333333334)
+                                                        }
+                                                    } else {
+                                                        return doubleArrayOf(0.5555555555555556, 0.4444444444444444)
+                                                    }
+                                                } else {
+                                                    if (x[2] <= 0.011720324400812387) {
+                                                        return doubleArrayOf(0.4, 0.6)
+                                                    } else {
+                                                        return doubleArrayOf(0.875, 0.125)
+                                                    }
+                                                }
+                                            } else {
+                                                if (x[3] <= -1.2991072535514832) {
+                                                    if (x[2] <= 1.558053195476532) {
+                                                        if (x[5] <= -0.8972618579864502) {
+                                                            if (x[12] <= 0.8512531816959381) {
+                                                                return doubleArrayOf(0.8333333333333334, 0.16666666666666666)
+                                                            } else {
+                                                                if (x[10] <= 1.0248744487762451) {
+                                                                    return doubleArrayOf(0.2, 0.8)
+                                                                } else {
+                                                                    return doubleArrayOf(0.0, 1.0)
+                                                                }
+                                                            }
+                                                        } else {
+                                                            if (x[7] <= -0.755547285079956) {
+                                                                return doubleArrayOf(0.0, 1.0)
+                                                            } else {
+                                                                if (x[14] <= 0.6022006571292877) {
+                                                                    return doubleArrayOf(0.0, 1.0)
+                                                                } else {
+                                                                    return doubleArrayOf(0.4, 0.6)
+                                                                }
+                                                            }
+                                                        }
+                                                    } else {
+                                                        if (x[6] <= -1.3031314015388489) {
+                                                            return doubleArrayOf(1.0, 0.0)
+                                                        } else {
+                                                            return doubleArrayOf(0.6, 0.4)
+                                                        }
+                                                    }
+                                                } else {
+                                                    if (x[1] <= 1.3886647820472717) {
+                                                        if (x[13] <= -1.8944587707519531) {
+                                                            return doubleArrayOf(0.4, 0.6)
+                                                        } else {
+                                                            if (x[12] <= 0.012932243756949902) {
+                                                                if (x[12] <= -0.08399328961968422) {
+                                                                    return doubleArrayOf(0.0, 1.0)
+                                                                } else {
+                                                                    return doubleArrayOf(0.6, 0.4)
+                                                                }
+                                                            } else {
+                                                                if (x[4] <= 1.5576797127723694) {
+                                                                    return doubleArrayOf(0.0, 1.0)
+                                                                } else {
+                                                                    if (x[6] <= -1.3016180396080017) {
+                                                                        return doubleArrayOf(0.4, 0.6)
+                                                                    } else {
+                                                                        if (x[7] <= -0.742562860250473) {
+                                                                            return doubleArrayOf(0.0, 1.0)
+                                                                        } else {
+                                                                            return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    } else {
+                                                        return doubleArrayOf(0.6, 0.4)
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            if (x[14] <= 0.11735575273633003) {
+                                                if (x[10] <= -0.3687337636947632) {
+                                                    if (x[13] <= 0.2843265235424042) {
+                                                        return doubleArrayOf(0.0, 1.0)
+                                                    } else {
+                                                        if (x[6] <= 0.07308854907751083) {
+                                                            return doubleArrayOf(0.0, 1.0)
+                                                        } else {
+                                                            return doubleArrayOf(0.5, 0.5)
+                                                        }
+                                                    }
+                                                } else {
+                                                    if (x[15] <= -0.598676472902298) {
+                                                        return doubleArrayOf(1.0, 0.0)
+                                                    } else {
+                                                        return doubleArrayOf(0.0, 1.0)
+                                                    }
+                                                }
+                                            } else {
+                                                if (x[2] <= -1.8002483248710632) {
+                                                    if (x[1] <= 0.022617953829467297) {
+                                                        return doubleArrayOf(0.8, 0.2)
+                                                    } else {
+                                                        if (x[13] <= 1.7170976996421814) {
+                                                            if (x[1] <= 0.4040677845478058) {
+                                                                return doubleArrayOf(0.0, 1.0)
+                                                            } else {
+                                                                return doubleArrayOf(0.2, 0.8)
+                                                            }
+                                                        } else {
+                                                            return doubleArrayOf(0.4, 0.6)
+                                                        }
+                                                    }
+                                                } else {
+                                                    if (x[1] <= 1.4343082308769226) {
+                                                        if (x[14] <= 1.7188710570335388) {
+                                                            if (x[15] <= 0.37549303472042084) {
+                                                                if (x[12] <= -0.38327229022979736) {
+                                                                    return doubleArrayOf(0.16666666666666666, 0.8333333333333334)
+                                                                } else {
+                                                                    if (x[5] <= -0.545513778924942) {
+                                                                        if (x[14] <= 0.49148809909820557) {
+                                                                            if (x[9] <= 0.4820510894060135) {
+                                                                                if (x[7] <= -0.5644195675849915) {
+                                                                                    return doubleArrayOf(0.0, 1.0)
+                                                                                } else {
+                                                                                    if (x[10] <= -0.854841560125351) {
+                                                                                        return doubleArrayOf(0.0, 1.0)
+                                                                                    } else {
+                                                                                        return doubleArrayOf(0.4, 0.6)
+                                                                                    }
+                                                                                }
+                                                                            } else {
+                                                                                return doubleArrayOf(0.4, 0.6)
+                                                                            }
+                                                                        } else {
+                                                                            return doubleArrayOf(0.0, 1.0)
+                                                                        }
+                                                                    } else {
+                                                                        return doubleArrayOf(0.0, 1.0)
+                                                                    }
+                                                                }
+                                                            } else {
+                                                                if (x[1] <= -0.47457073628902435) {
+                                                                    if (x[13] <= 0.40739525854587555) {
+                                                                        if (x[14] <= 0.24524805694818497) {
+                                                                            return doubleArrayOf(0.2, 0.8)
+                                                                        } else {
+                                                                            return doubleArrayOf(0.0, 1.0)
+                                                                        }
+                                                                    } else {
+                                                                        return doubleArrayOf(0.8, 0.2)
+                                                                    }
+                                                                } else {
+                                                                    if (x[15] <= 1.0036779642105103) {
+                                                                        return doubleArrayOf(0.0, 1.0)
+                                                                    } else {
+                                                                        if (x[6] <= 0.21335703134536743) {
+                                                                            if (x[3] <= -1.2540029883384705) {
+                                                                                return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
+                                                                            } else {
+                                                                                if (x[8] <= -0.26680178940296173) {
+                                                                                    if (x[9] <= -0.0779065378010273) {
+                                                                                        if (x[6] <= -0.1622643992304802) {
+                                                                                            return doubleArrayOf(0.0, 1.0)
+                                                                                        } else {
+                                                                                            return doubleArrayOf(0.2, 0.8)
+                                                                                        }
+                                                                                    } else {
+                                                                                        return doubleArrayOf(0.25, 0.75)
+                                                                                    }
+                                                                                } else {
+                                                                                    return doubleArrayOf(0.0, 1.0)
+                                                                                }
+                                                                            }
+                                                                        } else {
+                                                                            return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        } else {
+                                                            return doubleArrayOf(0.2857142857142857, 0.7142857142857143)
+                                                        }
+                                                    } else {
+                                                        if (x[14] <= 1.3657358884811401) {
+                                                            return doubleArrayOf(0.0, 1.0)
+                                                        } else {
+                                                            return doubleArrayOf(0.6, 0.4)
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (x[9] <= -0.6583721339702606) {
+                                        return doubleArrayOf(1.0, 0.0)
+                                    } else {
+                                        return doubleArrayOf(0.16666666666666666, 0.8333333333333334)
+                                    }
+                                }
+                            }
+                        } else {
+                            if (x[2] <= -1.9106091856956482) {
+                                if (x[3] <= -0.9292505383491516) {
+                                    return doubleArrayOf(0.0, 1.0)
+                                } else {
+                                    return doubleArrayOf(0.3333333333333333, 0.6666666666666666)
+                                }
+                            } else {
+                                if (x[1] <= 0.0014264711644500494) {
+                                    if (x[2] <= -1.3382736444473267) {
+                                        return doubleArrayOf(0.6, 0.4)
+                                    } else {
+                                        return doubleArrayOf(0.4, 0.6)
+                                    }
+                                } else {
+                                    if (x[13] <= 1.9981820583343506) {
+                                        return doubleArrayOf(1.0, 0.0)
+                                    } else {
+                                        return doubleArrayOf(0.6666666666666666, 0.3333333333333333)
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (x[13] <= -0.5999504029750824) {
+                            if (x[12] <= 1.3443835377693176) {
+                                if (x[15] <= -0.878942996263504) {
+                                    return doubleArrayOf(1.0, 0.0)
+                                } else {
+                                    if (x[12] <= 1.1420302987098694) {
+                                        return doubleArrayOf(0.6, 0.4)
+                                    } else {
+                                        return doubleArrayOf(1.0, 0.0)
+                                    }
+                                }
+                            } else {
+                                return doubleArrayOf(0.2, 0.8)
+                            }
+                        } else {
+                            if (x[10] <= -0.1834956854581833) {
+                                return doubleArrayOf(0.0, 1.0)
+                            } else {
+                                return doubleArrayOf(0.4, 0.6)
                             }
                         }
                     }

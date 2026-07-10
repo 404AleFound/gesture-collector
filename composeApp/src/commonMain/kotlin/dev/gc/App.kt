@@ -452,9 +452,12 @@ private fun <T> PickerChip(
     }
 }
 
-/** 把随机森林原始 label (LEFT_INDEX 等) 转成 UI 显示的中文标签。 */
-private fun handTagLabel(raw: String): String =
-    HandTag.entries.firstOrNull { it.name == raw }?.label ?: raw
+/** 把分类器原始 label 转成 UI 显示的中文标签。 */
+private fun handTagLabel(raw: String): String = when (raw) {
+    "LEFT_HAND" -> "左手"
+    "RIGHT_HAND" -> "右手"
+    else -> HandTag.entries.firstOrNull { it.name == raw }?.label ?: raw
+}
 
 
 /**

@@ -1,12 +1,12 @@
 package dev.gc
 
 /**
- * Uniform wrapper around the four auto-generated `Gesture*` objects.
+ * Uniform wrapper around the auto-generated `Gesture*` objects.
  * Each entry captures a display name and delegates prediction to its
  * underlying object, so callers can swap models at runtime without
  * caring about the concrete type.
  *
- * All four models share the same `featureNames` and `labels`, guaranteed
+ * All models share the same `featureNames` and `labels`, guaranteed
  * by the auto-algorithm-move installer's schema cross-check.
  */
 interface GestureClassifier {
@@ -25,14 +25,6 @@ object Classifiers {
             GestureMLP.predictWithProbs(features)
     }
 
-    val KNN: GestureClassifier = object : GestureClassifier {
-        override val name = "kNN"
-        override val featureNames get() = GestureKNN.featureNames
-        override val labels get() = GestureKNN.labels
-        override fun predictWithProbs(features: DoubleArray) =
-            GestureKNN.predictWithProbs(features)
-    }
-
     val DecisionTree: GestureClassifier = object : GestureClassifier {
         override val name = "DecisionTree"
         override val featureNames get() = GestureDecisionTree.featureNames
@@ -49,9 +41,9 @@ object Classifiers {
             GestureRandomForest.predictWithProbs(features)
     }
 
-    // Ordered by cross-validated accuracy on run 20260708-173358 (MLP best).
+    // Ordered by cross-validated accuracy on run 20260709-171931 (MLP best).
     // If a new run reshuffles the ranking, edit here.
-    val all: List<GestureClassifier> = listOf(MLP, KNN, DecisionTree, RandomForest)
+    val all: List<GestureClassifier> = listOf(MLP, RandomForest, DecisionTree)
 
     val default: GestureClassifier = MLP
 
